@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ViragOntozo.ViewModels"
+             x:Class="ViragOntozo.Views.PlantEditPage"
+             x:DataType="vm:PlantEditViewModel"
+             Title="{Binding Title}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="14">
+
+            <!-- Fotó -->
+            <Border StrokeThickness="0" StrokeShape="RoundRectangle 16" HeightRequest="220">
+                <Image Source="{Binding DisplayPhoto}" Aspect="AspectFill" />
+            </Border>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Button Grid.Column="0" Text="Fotó készítése" Command="{Binding TakePhotoCommand}" />
+                <Button Grid.Column="1" Text="Galériából"
+                        Style="{StaticResource SecondaryButton}"
+                        Command="{Binding PickPhotoCommand}" />
+            </Grid>
+            <Button Text="Fotó eltávolítása"
+                    Style="{StaticResource SecondaryButton}"
+                    IsVisible="{Binding HasPhoto}"
+                    Command="{Binding RemovePhotoCommand}" />
+
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="6">
+
+                    <Label Text="Név *" Style="{StaticResource FieldLabel}" />
+                    <Entry Text="{Binding Name}" Placeholder="pl. Monstera a nappaliban" />
+
+                    <Label Text="Öntözési gyakoriság" Style="{StaticResource FieldLabel}" Margin="0,8,0,0" />
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                        <Label Grid.Column="0"
+                               Text="{Binding IntervalText}"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               VerticalOptions="Center" />
+                        <Stepper Grid.Column="1"
+                                 Minimum="1" Maximum="60" Increment="1"
+                                 Value="{Binding WateringIntervalDays}" />
+                    </Grid>
+
+                    <Label Text="Utolsó öntözés" Style="{StaticResource FieldLabel}" Margin="0,8,0,0" />
+                    <DatePicker Date="{Binding LastWatered}"
+                                MaximumDate="{Binding Today}"
+                                Format="yyyy. MM. dd." />
+
+                    <Label Text="Megjegyzés" Style="{StaticResource FieldLabel}" Margin="0,8,0,0" />
+                    <Editor Text="{Binding Notes}"
+                            Placeholder="pl. félárnyékot szeret, nyáron gyakrabban"
+                            AutoSize="TextChanges"
+                            MinimumHeightRequest="80" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="Mentés" Command="{Binding SaveCommand}" Margin="0,4,0,16" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

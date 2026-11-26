@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ViragOntozo.ViewModels"
+             xmlns:models="clr-namespace:ViragOntozo.Models"
+             x:Class="ViragOntozo.Views.PlantDetailPage"
+             x:DataType="vm:PlantDetailViewModel"
+             Title="{Binding Plant.Name}">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Szerkesztés" Command="{Binding EditCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+
+            <!-- Fotó -->
+            <Border StrokeThickness="0" StrokeShape="RoundRectangle 16" HeightRequest="240">
+                <Image Source="{Binding Plant.DisplayPhoto}" Aspect="AspectFill" />
+            </Border>
+
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="{Binding Plant.Name}" FontSize="24" FontAttributes="Bold" />
+                    <Label Text="{Binding Plant.StatusText}"
+                           TextColor="{Binding Plant.StatusColor}"
+                           FontSize="16"
+                           FontAttributes="Bold" />
+
+                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" RowSpacing="2" Margin="0,8,0,0">
+                        <Label Grid.Row="0" Grid.Column="0" Text="Öntözési gyakoriság" Style="{StaticResource FieldLabel}" />
+                        <Label Grid.Row="1" Grid.Column="0" Text="{Binding Plant.IntervalText}" FontAttributes="Bold" />
+
+                        <Label Grid.Row="0" Grid.Column="1" Text="Következő öntözés" Style="{StaticResource FieldLabel}" />
+                        <Label Grid.Row="1" Grid.Column="1"
+                               Text="{Binding Plant.NextWatering, StringFormat='{0:yyyy. MM. dd.}'}"
+                               FontAttributes="Bold" />
+                    </Grid>
+
+                    <Label Text="Utolsó öntözés" Style="{StaticResource FieldLabel}" Margin="0,6,0,0" />
+                    <Label Text="{Binding Plant.LastWatered, StringFormat='{0:yyyy. MM. dd. HH:mm}'}" FontAttributes="Bold" />
+
+                    <Label Text="Megjegyzés"
+                           Style="{StaticResource FieldLabel}"
+                           Margin="0,6,0,0"
+                           IsVisible="{Binding Plant.HasNotes}" />
+                    <Label Text="{Binding Plant.Notes}" IsVisible="{Binding Plant.HasNotes}" />
+                </VerticalStackLayout>
+            </Border>
+
+
+            <Button Text="Meglocsoltam" Style="{StaticResource WaterButton}" Command="{Binding WaterCommand}" />
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Button Grid.Column="0" Text="Adatok megosztása"
+                        Style="{StaticResource SecondaryButton}"
+                        Command="{Binding ShareTextCommand}" />
+                <Button Grid.Column="1" Text="Fotó megosztása"
+                        Style="{StaticResource SecondaryButton}"
+                        Command="{Binding SharePhotoCommand}"
+                        IsEnabled="{Binding Plant.HasPhoto}" />
+            </Grid>
+
+
+            <Label Text="Öntözési napló" Style="{StaticResource SectionTitle}" />
+
+            <Label Text="Még nincs rögzített öntözés."
+                   TextColor="{StaticResource TextSecondary}"
+                   IsVisible="{Binding HasNoLogs}" />
+
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Logs}" Spacing="8">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="models:WateringLog">
+                        <Border Style="{StaticResource Card}" Padding="10">
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                                <Label Grid.Column="0" Text="Víz" FontSize="20" VerticalOptions="Center" />
+                                <VerticalStackLayout Grid.Column="1">
+                                    <Label Text="{Binding WateredAt, StringFormat='{0:yyyy. MM. dd. HH:mm}'}" FontAttributes="Bold" />
+                                    <Label Text="{Binding Note}"
+                                           Style="{StaticResource FieldLabel}"
+                                           IsVisible="{Binding HasNote}" />
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+            <Button Text="Növény törlése"
+                    Style="{StaticResource DangerButton}"
+                    Margin="0,16,0,8"
+                    Command="{Binding DeleteCommand}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

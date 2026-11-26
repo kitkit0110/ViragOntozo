@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ViragOntozo.ViewModels"
+             xmlns:models="clr-namespace:ViragOntozo.Models"
+             x:Class="ViragOntozo.Views.PlantListPage"
+             x:DataType="vm:PlantListViewModel"
+             Title="Növényeim">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="+ Új növény" Command="{Binding AddPlantCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="Auto,*" Padding="12,12,12,0" RowSpacing="8">
+
+        <Border Grid.Row="0" Style="{StaticResource Card}" BackgroundColor="{StaticResource PrimaryLight}">
+            <Label Text="{Binding SummaryText}"
+                   FontSize="16"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource Primary}" />
+        </Border>
+
+
+        <RefreshView Grid.Row="1"
+                     Command="{Binding LoadCommand}"
+                     IsRefreshing="{Binding IsBusy}">
+            <CollectionView ItemsSource="{Binding Plants}" SelectionMode="None">
+
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout Padding="30" Spacing="12" VerticalOptions="Center">
+                        <Label Text="🪴" FontSize="64" HorizontalOptions="Center" />
+                        <Label Text="Még nincs növényed."
+                               FontSize="18"
+                               HorizontalOptions="Center" />
+                        <Label Text="Vegyél fel egyet a jobb felső „+ Új növény” gombbal!"
+                               HorizontalTextAlignment="Center"
+                               TextColor="{StaticResource TextSecondary}" />
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Plant">
+                        <Border Style="{StaticResource Card}" Margin="0,0,0,10">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:PlantListViewModel}}, Path=OpenPlantCommand}"
+                                    CommandParameter="{Binding .}" />
+                            </Border.GestureRecognizers>
+
+                            <Grid ColumnDefinitions="70,*,Auto" ColumnSpacing="12">
+
+                                <Border Grid.Column="0"
+                                        WidthRequest="70" HeightRequest="70"
+                                        StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 35">
+                                    <Image Source="{Binding DisplayPhoto}" Aspect="AspectFill" />
+                                </Border>
+
+                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                                    <Label Text="{Binding Name}" FontSize="18" FontAttributes="Bold" />
+                                    <Label Text="{Binding IntervalText}" Style="{StaticResource FieldLabel}" />
+                                    <Label Text="{Binding StatusText}"
+                                           TextColor="{Binding StatusColor}"
+                                           FontAttributes="Bold" />
+                                </VerticalStackLayout>
+
+                                <Button Grid.Column="2"
+                                        Text="&#x1F4A7;"
+                                        FontSize="22"
+                                        WidthRequest="54" HeightRequest="54"
+                                        CornerRadius="27"
+                                        Padding="0"
+                                        VerticalOptions="Center"
+                                        Style="{StaticResource WaterButton}"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:PlantListViewModel}}, Path=WaterCommand}"
+                                        CommandParameter="{Binding .}"
+                                        SemanticProperties.Description="Meglocsoltam" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+</ContentPage>
